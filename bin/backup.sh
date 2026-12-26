@@ -6,7 +6,7 @@ RED=$'\e[31m'; YELLOW=$'\e[33m'; GREEN=$'\e[32m'; BLUE=$'\e[34m'; CYAN=$'\e[36m'
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONTAINER=notes
 DATA_DIR="$ROOT/data"
-DEST_BASE=/array/backup
+DEST_BASE="$ROOT/backups"
 KEEP=7
 DO_STOP=true
 # Gitignored files the repo cannot restore - they must travel in the backup.
@@ -16,8 +16,8 @@ usage() {
     cat <<EOF
 ${BLUE}Notes backup${RESET}
 
-Copies the data/ notes folder (plus .env if present) to a timestamped dir on the
-array, so the service can be rehydrated after an OS-drive rebuild. Notes has no
+Copies the data/ notes folder (plus .env if present) to a timestamped dir,
+so the service can be rehydrated after an OS-drive rebuild. Notes has no
 dump command, so the container is stopped during the copy for a consistent set.
 
 Usage: bin/backup.sh [options]
