@@ -178,7 +178,4 @@ done
 echo "${YELLOW}VERIFY before trusting this restore:${RESET}"
 echo "${CYAN}  - API serves:  curl -s -o /dev/null -w '%{http_code}\\n' $LIVE_URL/api/structure  (expect 200)${RESET}"
 echo "${CYAN}  - Open $LIVE_URL in a browser, open a recent note and confirm its content is the latest you remember.${RESET}"
-if [[ ! -f /etc/cron.d/notes-backup ]]; then
-    echo "${YELLOW}  - Backup cron is NOT installed - the schedule is stopped. Reinstall: sed s/__USER__/\$USER/ $ROOT/deploy/notes-backup | sudo tee /etc/cron.d/notes-backup${RESET}"
-fi
 echo "${CYAN}Only once verified, delete the pre-restore copies above.${RESET}"
